@@ -1,0 +1,147 @@
+{
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "startNode",
+      "position": { "x": 400, "y": 40 },
+      "data": {
+        "label": "Resignation Submitted",
+        "metadata": [
+          { "key": "noticePeriod", "value": "30 days" },
+          { "key": "lastWorkingDay", "value": "2025-05-20" },
+          { "key": "triggeredBy", "value": "Employee Portal" }
+        ]
+      }
+    },
+    {
+      "id": "auto-1",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 180 },
+      "data": {
+        "label": "Notify Manager & HR via Slack",
+        "actionId": "notify_slack",
+        "actionParams": {
+          "channel": "#hr-ops",
+          "message": "⚠️ Resignation received. Offboarding workflow initiated."
+        }
+      }
+    },
+    {
+      "id": "approval-1",
+      "type": "approvalNode",
+      "position": { "x": 400, "y": 330 },
+      "data": {
+        "label": "Manager Acceptance of Resignation",
+        "approverRole": "Line Manager",
+        "autoApproveThreshold": 24
+      }
+    },
+    {
+      "id": "task-1",
+      "type": "taskNode",
+      "position": { "x": 160, "y": 490 },
+      "data": {
+        "label": "Exit Interview",
+        "description": "HR conducts a structured exit interview to gather feedback and understand the reason for departure.",
+        "assignee": "HR Business Partner",
+        "dueDate": "2025-05-15",
+        "customFields": [
+          { "key": "format", "value": "Confidential 1:1" },
+          { "key": "duration", "value": "45 mins" }
+        ]
+      }
+    },
+    {
+      "id": "task-2",
+      "type": "taskNode",
+      "position": { "x": 640, "y": 490 },
+      "data": {
+        "label": "Knowledge Transfer",
+        "description": "Document responsibilities, ongoing project handover notes, and transition guide for replacement.",
+        "assignee": "Departing Employee",
+        "dueDate": "2025-05-18",
+        "customFields": [
+          { "key": "deliverable", "value": "Handover Document" },
+          { "key": "reviewedBy", "value": "Team Lead" }
+        ]
+      }
+    },
+    {
+      "id": "auto-2",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 650 },
+      "data": {
+        "label": "Revoke System Access & Accounts",
+        "actionId": "assign_badge",
+        "actionParams": {
+          "employeeId": "dynamic",
+          "accessLevel": "REVOKED"
+        }
+      }
+    },
+    {
+      "id": "task-3",
+      "type": "taskNode",
+      "position": { "x": 400, "y": 800 },
+      "data": {
+        "label": "Final Settlement & Clearance",
+        "description": "Finance calculates full & final settlement including pending leaves, bonuses and clears all dues.",
+        "assignee": "Finance Team",
+        "dueDate": "2025-05-22",
+        "customFields": [
+          { "key": "includes", "value": "PF, Gratuity, Unpaid Leaves" },
+          { "key": "mode", "value": "Bank Transfer" }
+        ]
+      }
+    },
+    {
+      "id": "auto-3",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 950 },
+      "data": {
+        "label": "Generate Experience Letter",
+        "actionId": "generate_doc",
+        "actionParams": {
+          "template": "experience_letter_v2",
+          "recipient": "departing_employee_email"
+        }
+      }
+    },
+    {
+      "id": "auto-4",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 1100 },
+      "data": {
+        "label": "Update HRMS — Mark as Alumni",
+        "actionId": "update_hrms",
+        "actionParams": {
+          "employeeId": "dynamic",
+          "field": "status",
+          "value": "Alumni"
+        }
+      }
+    },
+    {
+      "id": "end-1",
+      "type": "endNode",
+      "position": { "x": 400, "y": 1250 },
+      "data": {
+        "label": "Offboarding Complete",
+        "endMessage": "Employee has been successfully offboarded. All clearances done, documents issued, HRMS updated.",
+        "showSummary": true
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start-1", "target": "auto-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e2", "source": "auto-1", "target": "approval-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e3", "source": "approval-1", "target": "task-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e4", "source": "approval-1", "target": "task-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e5", "source": "task-1", "target": "auto-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e6", "source": "task-2", "target": "auto-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e7", "source": "auto-2", "target": "task-3", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e8", "source": "task-3", "target": "auto-3", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e9", "source": "auto-3", "target": "auto-4", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e10", "source": "auto-4", "target": "end-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } }
+  ]
+}

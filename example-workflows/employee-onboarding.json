@@ -1,0 +1,158 @@
+{
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "startNode",
+      "position": { "x": 400, "y": 40 },
+      "data": {
+        "label": "New Hire Onboarding Initiated",
+        "metadata": [
+          { "key": "department", "value": "Engineering" },
+          { "key": "location", "value": "Bangalore, India" },
+          { "key": "triggeredBy", "value": "HR System" }
+        ]
+      }
+    },
+    {
+      "id": "task-1",
+      "type": "taskNode",
+      "position": { "x": 400, "y": 180 },
+      "data": {
+        "label": "Send Welcome Kit & Documents",
+        "description": "Email the offer letter, NDA, and company policy documents to the new hire for review and signature.",
+        "assignee": "HR Coordinator",
+        "dueDate": "2025-05-01",
+        "customFields": [
+          { "key": "priority", "value": "High" },
+          { "key": "channel", "value": "Email" }
+        ]
+      }
+    },
+    {
+      "id": "auto-1",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 330 },
+      "data": {
+        "label": "Generate Offer Letter PDF",
+        "actionId": "generate_doc",
+        "actionParams": {
+          "template": "offer_letter_v3",
+          "recipient": "new_hire_email"
+        }
+      }
+    },
+    {
+      "id": "approval-1",
+      "type": "approvalNode",
+      "position": { "x": 400, "y": 480 },
+      "data": {
+        "label": "HR Manager Approval",
+        "approverRole": "HR Manager",
+        "autoApproveThreshold": 72
+      }
+    },
+    {
+      "id": "task-2",
+      "type": "taskNode",
+      "position": { "x": 160, "y": 640 },
+      "data": {
+        "label": "IT Equipment Provisioning",
+        "description": "Order and configure laptop, access cards, and required software licenses for the new employee.",
+        "assignee": "IT Team",
+        "dueDate": "2025-05-03",
+        "customFields": [
+          { "key": "laptop_model", "value": "MacBook Pro 14" },
+          { "key": "os", "value": "macOS Ventura" }
+        ]
+      }
+    },
+    {
+      "id": "task-3",
+      "type": "taskNode",
+      "position": { "x": 640, "y": 640 },
+      "data": {
+        "label": "Schedule Orientation Sessions",
+        "description": "Book the 3-day onboarding orientation with team leads, buddy program session, and HR walkthrough.",
+        "assignee": "L&D Team",
+        "dueDate": "2025-05-05",
+        "customFields": [
+          { "key": "format", "value": "Hybrid" },
+          { "key": "duration", "value": "3 days" }
+        ]
+      }
+    },
+    {
+      "id": "auto-2",
+      "type": "automatedStepNode",
+      "position": { "x": 160, "y": 790 },
+      "data": {
+        "label": "Assign System Access Badge",
+        "actionId": "assign_badge",
+        "actionParams": {
+          "employeeId": "auto_generated",
+          "accessLevel": "L2_Engineering"
+        }
+      }
+    },
+    {
+      "id": "auto-3",
+      "type": "automatedStepNode",
+      "position": { "x": 640, "y": 790 },
+      "data": {
+        "label": "Notify Team on Slack",
+        "actionId": "notify_slack",
+        "actionParams": {
+          "channel": "#engineering-team",
+          "message": "🎉 A new team member is joining us! Please give a warm welcome."
+        }
+      }
+    },
+    {
+      "id": "auto-4",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 940 },
+      "data": {
+        "label": "Update HRMS Employee Record",
+        "actionId": "update_hrms",
+        "actionParams": {
+          "employeeId": "auto_generated",
+          "field": "status",
+          "value": "Active"
+        }
+      }
+    },
+    {
+      "id": "approval-2",
+      "type": "approvalNode",
+      "position": { "x": 400, "y": 1090 },
+      "data": {
+        "label": "Department Head Sign-Off",
+        "approverRole": "VP Engineering",
+        "autoApproveThreshold": 48
+      }
+    },
+    {
+      "id": "end-1",
+      "type": "endNode",
+      "position": { "x": 400, "y": 1240 },
+      "data": {
+        "label": "Onboarding Complete",
+        "endMessage": "Employee onboarded successfully. All systems provisioned, documents signed, and team notified. 🎉",
+        "showSummary": true
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start-1", "target": "task-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e2", "source": "task-1", "target": "auto-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e3", "source": "auto-1", "target": "approval-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e4", "source": "approval-1", "target": "task-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e5", "source": "approval-1", "target": "task-3", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e6", "source": "task-2", "target": "auto-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e7", "source": "task-3", "target": "auto-3", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e8", "source": "auto-2", "target": "auto-4", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e9", "source": "auto-3", "target": "auto-4", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e10", "source": "auto-4", "target": "approval-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e11", "source": "approval-2", "target": "end-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } }
+  ]
+}

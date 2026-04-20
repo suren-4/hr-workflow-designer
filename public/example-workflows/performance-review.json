@@ -1,0 +1,130 @@
+{
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "startNode",
+      "position": { "x": 400, "y": 40 },
+      "data": {
+        "label": "Performance Review Cycle Opened",
+        "metadata": [
+          { "key": "cycle", "value": "Q1 2025" },
+          { "key": "scope", "value": "All Full-Time Employees" },
+          { "key": "triggeredBy", "value": "HRMS Scheduler" }
+        ]
+      }
+    },
+    {
+      "id": "auto-1",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 180 },
+      "data": {
+        "label": "Notify Employees via Email",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "all_employees",
+          "subject": "Q1 Performance Review is Now Open",
+          "body": "Please complete your self-assessment by April 30th."
+        }
+      }
+    },
+    {
+      "id": "task-1",
+      "type": "taskNode",
+      "position": { "x": 400, "y": 330 },
+      "data": {
+        "label": "Employee Self-Assessment",
+        "description": "Each employee fills out a structured self-assessment covering goals, achievements, and development areas.",
+        "assignee": "Employee",
+        "dueDate": "2025-04-30",
+        "customFields": [
+          { "key": "form_type", "value": "360-Degree Self-Review" },
+          { "key": "estimated_time", "value": "45 mins" }
+        ]
+      }
+    },
+    {
+      "id": "task-2",
+      "type": "taskNode",
+      "position": { "x": 400, "y": 480 },
+      "data": {
+        "label": "Manager Peer Review",
+        "description": "Direct manager evaluates the employee's performance against KPIs, competencies, and team contribution.",
+        "assignee": "Line Manager",
+        "dueDate": "2025-05-07",
+        "customFields": [
+          { "key": "scoring_model", "value": "5-Point Likert Scale" },
+          { "key": "calibration_required", "value": "Yes" }
+        ]
+      }
+    },
+    {
+      "id": "approval-1",
+      "type": "approvalNode",
+      "position": { "x": 400, "y": 630 },
+      "data": {
+        "label": "HR Calibration & Approval",
+        "approverRole": "HR Business Partner",
+        "autoApproveThreshold": 96
+      }
+    },
+    {
+      "id": "task-3",
+      "type": "taskNode",
+      "position": { "x": 400, "y": 780 },
+      "data": {
+        "label": "1:1 Feedback Discussion",
+        "description": "Manager meets with employee to discuss review outcomes, growth areas, and next-cycle goals.",
+        "assignee": "Line Manager",
+        "dueDate": "2025-05-15",
+        "customFields": [
+          { "key": "format", "value": "Video Call / In-Person" },
+          { "key": "duration", "value": "60 mins" }
+        ]
+      }
+    },
+    {
+      "id": "auto-2",
+      "type": "automatedStepNode",
+      "position": { "x": 400, "y": 930 },
+      "data": {
+        "label": "Update HRMS with Final Rating",
+        "actionId": "update_hrms",
+        "actionParams": {
+          "employeeId": "dynamic",
+          "field": "performance_rating",
+          "value": "calibrated_score"
+        }
+      }
+    },
+    {
+      "id": "approval-2",
+      "type": "approvalNode",
+      "position": { "x": 400, "y": 1080 },
+      "data": {
+        "label": "VP-Level Final Sign-Off",
+        "approverRole": "Department VP",
+        "autoApproveThreshold": 120
+      }
+    },
+    {
+      "id": "end-1",
+      "type": "endNode",
+      "position": { "x": 400, "y": 1230 },
+      "data": {
+        "label": "Review Cycle Closed",
+        "endMessage": "Q1 Performance Review completed. Records updated in HRMS. Development plans initiated.",
+        "showSummary": true
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "start-1", "target": "auto-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e2", "source": "auto-1", "target": "task-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e3", "source": "task-1", "target": "task-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e4", "source": "task-2", "target": "approval-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e5", "source": "approval-1", "target": "task-3", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e6", "source": "task-3", "target": "auto-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e7", "source": "auto-2", "target": "approval-2", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } },
+    { "id": "e8", "source": "approval-2", "target": "end-1", "animated": true, "style": { "stroke": "#5a78e7", "strokeWidth": 2 } }
+  ]
+}
