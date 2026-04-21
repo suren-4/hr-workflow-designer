@@ -1,13 +1,13 @@
 import dagre from 'dagre';
 import { Node, Edge } from '@xyflow/react';
 
-const dagreGraph = new dagre.graphlib.Graph();
-dagreGraph.setDefaultEdgeLabel(() => ({}));
-
 const nodeWidth = 260; // approximate width of custom nodes
 const nodeHeight = 180; // approximate height of custom nodes
 
 export const getLayoutedElements = (nodes: Node[], edges: Edge[], direction = 'TB') => {
+  const dagreGraph = new dagre.graphlib.Graph();
+  dagreGraph.setDefaultEdgeLabel(() => ({}));
+
   dagreGraph.setGraph({ rankdir: direction });
 
   nodes.forEach((node) => {

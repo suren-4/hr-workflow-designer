@@ -12,7 +12,12 @@ export async function getAutomations(): Promise<AutomationAction[]> {
     const response = await fetch('/api/automations');
     if (!response.ok) return MOCK_AUTOMATIONS;
     const text = await response.text();
-    const parsed = JSON.parse(text);
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return MOCK_AUTOMATIONS;
+    }
     return parsed;
   } catch {
     // MSW not ready or fetch failed — return local data directly
@@ -85,13 +90,15 @@ export async function simulate(request: SimulateRequest): Promise<SimulateRespon
 
     // Read as text first — avoids crash when body is HTML (Vite 404)
     const text = await response.text();
-    if (!text || text.trimStart().startsWith('<')) {
-      // MSW didn't intercept (service worker not ready) — run locally
-      console.warn('[mockApi] MSW not active, running simulation in-process.');
+    
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      console.warn('[mockApi] Invalid JSON returned, running simulation locally.');
       return runSimulationLocally(request);
     }
 
-    const data = JSON.parse(text);
     if (!response.ok) {
       throw new Error(data?.error || 'Failed to simulate workflow');
     }
